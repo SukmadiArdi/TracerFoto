@@ -21,22 +21,19 @@ app.get('/proxy-image', async (req, res) => {
             method: 'GET',
             responseType: 'stream',
             headers: {
-                'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36',
+                'User-Agent': 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)',
                 'Accept': 'image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8',
-                'Accept-Language': 'en-US,en;q=0.9,id;q=0.8',
-                'Referer': 'https://krs.umm.ac.id/',
-                'Connection': 'keep-alive',
-                'Cache-Control': 'no-cache',
-                'Pragma': 'no-cache'
+                'Referer': 'https://www.google.com/'
             },
-            timeout: 10000
+            timeout: 15000
         });
         
         res.setHeader('Content-Type', response.headers['content-type'] || 'image/jpeg');
         response.data.pipe(res);
     } catch (error) {
-        console.error(`Error fetching: ${url} - ${error.message}`);
-        res.status(404).send('Image not found');
+        const statusCode = error.response ? error.response.status : 500;
+        console.error(`Error fetching: ${url} - Status: ${statusCode}`);
+        res.status(statusCode).send(`Error: ${error.message}`);
     }
 });
 
