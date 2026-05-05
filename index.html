@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TracerFoto | Student Scraper</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
     <style>
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
@@ -14,21 +16,25 @@
             background-image: radial-gradient(circle at 50% 0%, #1e293b 0%, #0f172a 100%);
             min-height: 100vh;
         }
+
         .glass {
             background: rgba(255, 255, 255, 0.03);
             backdrop-filter: blur(12px);
             border: 1px solid rgba(255, 255, 255, 0.05);
         }
+
         .gradient-text {
             background: linear-gradient(135deg, #60a5fa 0%, #c084fc 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
+
         .card-hover:hover {
             transform: translateY(-5px);
             border-color: rgba(96, 165, 250, 0.3);
             box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
         }
+
         .loader {
             width: 20px;
             height: 20px;
@@ -37,36 +43,66 @@
             border-radius: 50%;
             animation: spin 1s linear infinite;
         }
-        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
     </style>
 </head>
+
 <body class="p-4 md:p-8">
     <div class="max-w-7xl mx-auto">
         <!-- Header Section -->
         <header class="glass rounded-3xl p-8 mb-10 text-center relative overflow-hidden">
-            <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500"></div>
+            <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500">
+            </div>
             <h1 class="text-4xl md:text-5xl font-extrabold mb-4 gradient-text">TracerFoto</h1>
             <p class="text-slate-400 max-w-2xl mx-auto mb-8 text-lg" id="status-text">
                 Otomasi pengambilan data foto mahasiswa Universitas Muhammadiyah Malang (UMM) angkatan 2023.
             </p>
-            
+
             <div class="flex flex-col md:flex-row justify-center items-center gap-4">
                 <div class="flex items-center gap-2 px-4 py-2 glass rounded-xl border border-white/10">
                     <span class="text-xs text-slate-500 uppercase font-bold tracking-wider">Base NIM</span>
-                    <input type="text" id="base-nim" value="202310370311" class="bg-transparent border-none outline-none font-mono text-blue-400 w-32">
+                    <input type="text" id="base-nim" value="202310370311"
+                        class="bg-transparent border-none outline-none font-mono text-blue-400 w-32">
                 </div>
-                
-                <button id="start-btn" class="group relative px-8 py-3 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl transition-all duration-300 shadow-lg shadow-blue-900/20 active:scale-95">
+
+                <button id="start-btn"
+                    class="group relative px-8 py-3 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl transition-all duration-300 shadow-lg shadow-blue-900/20 active:scale-95">
                     <span class="flex items-center gap-2">
-                        <svg id="play-icon" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd" />
+                        <svg id="play-icon" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20"
+                            fill="currentColor">
+                            <path fill-rule="evenodd"
+                                d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z"
+                                clip-rule="evenodd" />
                         </svg>
                         <span id="btn-text">Mulai Scraping</span>
                     </span>
                 </button>
 
-                <button id="stop-btn" class="hidden px-8 py-3 bg-red-600/20 hover:bg-red-600/40 text-red-400 font-bold rounded-xl border border-red-500/30 transition-all duration-300 active:scale-95">
+                <button id="stop-btn"
+                    class="hidden px-8 py-3 bg-red-600/20 hover:bg-red-600/40 text-red-400 font-bold rounded-xl border border-red-500/30 transition-all duration-300 active:scale-95">
                     Hentikan
+                </button>
+            </div>
+
+            <!-- Specific Search Section -->
+            <div class="flex flex-col md:flex-row justify-center items-center gap-4 mt-4">
+                <div class="flex items-center gap-2 px-4 py-2 glass rounded-xl border border-white/10">
+                    <span class="text-xs text-slate-500 uppercase font-bold tracking-wider">Cari Spesifik</span>
+                    <input type="text" id="specific-nim" placeholder="Contoh: 202310370311001"
+                        class="bg-transparent border-none outline-none font-mono text-green-400 w-56 text-sm">
+                </div>
+                <button id="search-btn"
+                    class="px-8 py-3 bg-green-600 hover:bg-green-500 text-white font-bold rounded-xl transition-all duration-300 shadow-lg shadow-green-900/20 active:scale-95">
+                    Cari Foto
                 </button>
             </div>
         </header>
@@ -102,7 +138,7 @@
     <script>
         const baseUrl = "https://krs.umm.ac.id/Poto/2023/";
         let currentNumber = 1;
-        const maxErrors = 5; 
+        const maxErrors = 5;
         let errorCount = 0;
         let successCount = 0;
         let totalErrorCount = 0;
@@ -117,6 +153,7 @@
         const statSuccess = document.getElementById('stat-success');
         const statError = document.getElementById('stat-error');
         const statCurrent = document.getElementById('stat-current');
+        const searchBtn = document.getElementById('search-btn');
 
         stopBtn.addEventListener('click', () => {
             isRunning = false;
@@ -131,7 +168,7 @@
             if (!isRunning) {
                 const baseNimInput = document.getElementById('base-nim').value.trim();
                 if (!baseNimInput) return alert("NIM Dasar harus diisi!");
-                
+
                 // Reset states
                 isRunning = true;
                 currentNumber = 1;
@@ -141,7 +178,7 @@
                 gallery.innerHTML = '';
                 statSuccess.innerText = '0';
                 statError.innerText = '0';
-                
+
                 startBtn.disabled = true;
                 startBtn.classList.add('opacity-50', 'cursor-not-allowed');
                 stopBtn.classList.remove('hidden');
@@ -155,7 +192,7 @@
             let seq = currentNumber.toString().padStart(3, '0');
             let nim = `${baseNim}${seq}`;
             let url = `${baseUrl}${nim}.JPG`;
-            
+
             // UI Update
             statCurrent.innerText = `#${seq}`;
             statusText.innerHTML = `Scanning: <span class="text-blue-400 font-mono">${nim}</span>`;
@@ -164,7 +201,7 @@
             // Load directly from browser — browser bypasses 403, no proxy needed
             img.src = url;
 
-            img.onload = function() {
+            img.onload = function () {
                 errorCount = 0;
                 successCount++;
                 statSuccess.innerText = successCount;
@@ -199,7 +236,7 @@
                 card.appendChild(imgContainer);
                 card.appendChild(label);
                 card.appendChild(downloadBtn);
-                
+
                 // Prepend to show newest first
                 gallery.insertBefore(card, gallery.firstChild);
 
@@ -207,12 +244,12 @@
                 if (isRunning) setTimeout(() => loadNextImage(baseNim), 50);
             };
 
-            img.onerror = function() {
+            img.onerror = function () {
                 if (!isRunning) return;
                 errorCount++;
                 totalErrorCount++;
                 statError.innerText = totalErrorCount;
-                
+
                 if (errorCount >= maxErrors) {
                     isRunning = false;
                     stopBtn.classList.add('hidden');
@@ -227,6 +264,60 @@
                 }
             };
         }
+
+        // Logic for Specific NIM Search
+        searchBtn.addEventListener('click', () => {
+            const specificNim = document.getElementById('specific-nim').value.trim();
+            if (!specificNim) return alert("NIM spesifik harus diisi!");
+
+            statusText.innerHTML = `Mencari: <span class="text-green-400 font-mono">${specificNim}</span>`;
+            
+            let url = `${baseUrl}${specificNim}.JPG`;
+            let img = new Image();
+            img.src = url;
+
+            img.onload = function () {
+                statusText.innerHTML = `<span class="text-green-400 font-bold">Foto ditemukan untuk NIM: ${specificNim}</span>`;
+                
+                const card = document.createElement('div');
+                card.className = "glass rounded-2xl overflow-hidden card-hover transition-all duration-300 p-2 group";
+
+                const imgContainer = document.createElement('div');
+                imgContainer.className = "relative aspect-[3/4] rounded-xl overflow-hidden bg-slate-800 mb-3";
+
+                const imgElem = document.createElement('img');
+                imgElem.src = url;
+                imgElem.className = "w-full h-full object-cover group-hover:scale-110 transition-transform duration-500";
+                imgElem.alt = specificNim;
+
+                const badge = document.createElement('div');
+                badge.className = "absolute top-2 right-2 bg-green-600/80 backdrop-blur-md text-[10px] font-bold px-2 py-1 rounded-lg border border-white/10";
+                badge.innerText = "Ditemukan";
+
+                const label = document.createElement('div');
+                label.className = "text-sm font-bold text-center text-slate-300 font-mono tracking-tight mb-2";
+                label.innerText = specificNim;
+
+                const downloadBtn = document.createElement('a');
+                downloadBtn.href = url;
+                downloadBtn.target = "_blank";
+                downloadBtn.className = "mt-auto block w-full py-1.5 text-[10px] bg-white/5 hover:bg-white/10 rounded-lg text-center text-slate-400 transition-colors border border-white/5";
+                downloadBtn.innerText = "Buka Foto ↗";
+
+                imgContainer.appendChild(imgElem);
+                imgContainer.appendChild(badge);
+                card.appendChild(imgContainer);
+                card.appendChild(label);
+                card.appendChild(downloadBtn);
+
+                gallery.insertBefore(card, gallery.firstChild);
+            };
+
+            img.onerror = function () {
+                statusText.innerHTML = `<span class="text-red-400 font-bold">Foto tidak ditemukan untuk NIM: ${specificNim}</span>`;
+            };
+        });
     </script>
 </body>
+
 </html>
